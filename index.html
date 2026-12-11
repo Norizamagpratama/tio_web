@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopKu - Toko Online</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <header>
+    <div class="navbar">
+      <h2>Shop<span>Ku.</span></h2>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#produk">Produk</a>
+      </nav>
+
+      <button class="cart-button" onclick="toggleCart()">
+        🛒 Keranjang <span id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div>
+      <p class="tagline">SELAMAT DATANG DI SHOPKU</p>
+      <h1>Belanja Mudah,<br>Harga Bersahabat.</h1>
+      <p>Temukan produk favoritmu dengan mudah dan nyaman.</p>
+      <a href="#produk" class="hero-button">Belanja Sekarang</a>
+    </div>
+  </section>
+
+  <main class="container" id="produk">
+    <div class="section-header">
+      <div>
+        <h2>Produk Kami</h2>
+        <p>Temukan produk terbaik pilihan kami.</p>
+      </div>
+
+      <input
+        type="text"
+        id="search"
+        placeholder="Cari produk..."
+      >
+    </div>
+
+    <div id="products" class="product-grid">
+      <p>Memuat produk...</p>
+    </div>
+  </main>
+
+  <!-- Keranjang -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+
+  <aside class="cart-panel" id="cart-panel">
+    <div class="cart-header">
+      <h2>Keranjang Belanja</h2>
+      <button onclick="toggleCart()">✕</button>
+    </div>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-footer">
+      <h3>Total: <span id="cart-total">Rp0</span></h3>
+      <button class="checkout-btn" onclick="showCheckout()">
+        Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Form Checkout -->
+  <section class="checkout-section" id="checkout-section">
+    <div class="checkout-card">
+      <button class="close-checkout" onclick="hideCheckout()">✕</button>
+      <h2>Checkout Pesanan</h2>
+      <p>Lengkapi informasi pengiriman.</p>
+
+      <form id="checkout-form">
+        <label>Nama Lengkap</label>
+        <input type="text" id="customer-name" required>
+
+        <label>Nomor WhatsApp</label>
+        <input type="tel" id="customer-phone" required>
+
+        <label>Alamat Lengkap</label>
+        <textarea id="customer-address" required></textarea>
+
+        <button type="submit" id="submit-order">
+          Buat Pesanan
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <h2>ShopKu.</h2>
+    <p>Belanja mudah dan nyaman bersama ShopKu.</p>
+    <p>© 2026 ShopKu. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
