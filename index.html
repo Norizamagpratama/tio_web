@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rel Pakaian</title>
+
+  <!-- Font dari Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+
+  <!-- Menghubungkan file CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Bar atas: tombol masuk / info akun (diisi oleh script.js) -->
+  <header class="bar-atas">
+    <strong class="merek">Rel Pakaian</strong>
+    <div class="akun">
+      <span id="info-akun" class="info-akun"></span>
+      <button type="button" id="tombol-masuk" class="tombol-akun">Masuk</button>
+      <button type="button" id="tombol-keluar" class="tombol-akun" hidden>Keluar</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Koleksi di rel</h1>
+    <p class="petunjuk">Arahkan kursor ke pakaian untuk memutarnya, klik untuk melihat detail dan membeli.</p>
+
+    <!-- Lemari dan rel: daftar produk diisi oleh script.js -->
+    <section class="lemari">
+      <div class="area-rel">
+        <div id="daftar-produk" class="daftar-produk"></div>
+      </div>
+    </section>
+
+    <p id="status" class="status"></p>
+
+    <!-- Tampil data pesanan (diisi oleh script.js) -->
+    <section class="pesanan">
+      <h2>Pesanan saya</h2>
+      <div class="bungkus-tabel">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Produk</th>
+              <th>Ukuran</th>
+              <th>Jumlah</th>
+            </tr>
+          </thead>
+          <tbody id="isi-pesanan">
+            <tr><td colspan="4">Masuk untuk melihat pesanan Anda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="isi-footer">
+      <div>
+        <strong>Rel Pakaian</strong>
+        <p>Pakaian pilihan, dikemas rapi dan dikirim ke rumah Anda.</p>
+      </div>
+      <div>
+        <strong>Contact us</strong>
+        <p><a href="https://wa.me/6281271708246" target="_blank">WA: 081271708246</a></p>
+        <p><a href="https://instagram.com/norizamagp" target="_blank">IG: norizamagp</a></p>
+      </div>
+      <p>&copy; 2026 Rel Pakaian</p>
+    </div>
+  </footer>
+
+  <!-- Jendela detail produk dan form pembelian -->
+  <dialog id="jendela-detail">
+    <button type="button" id="tombol-tutup" class="tombol-tutup" aria-label="Tutup">&times;</button>
+    <div class="isi-detail">
+      <img id="detail-gambar" src="" alt="">
+      <div>
+        <h2 id="detail-nama"></h2>
+        <p id="detail-harga" class="detail-harga"></p>
+        <p id="detail-deskripsi"></p>
+
+        <form id="form-beli">
+          <label for="nama">Nama</label>
+          <input type="text" id="nama" maxlength="50" required>
+
+          <label for="wa">Nomor WhatsApp</label>
+          <input type="tel" id="wa" pattern="[0-9]{10,15}" title="Isi 10 sampai 15 angka" required>
+
+          <label for="ukuran">Ukuran</label>
+          <select id="ukuran" required>
+            <option value="">Pilih ukuran</option>
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+          </select>
+
+          <label for="jumlah">Jumlah</label>
+          <input type="number" id="jumlah" min="1" max="20" value="1" required>
+
+          <p class="total">Total: <strong id="total"></strong></p>
+          <button type="submit" id="tombol-beli">Beli sekarang</button>
+          <p id="pesan-form" class="pesan-form"></p>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Jendela login / daftar akun -->
+  <dialog id="jendela-login">
+    <button type="button" id="tutup-login" class="tombol-tutup" aria-label="Tutup">&times;</button>
+    <h2 id="judul-login">Masuk</h2>
+    <p id="sub-login" class="sub-login">Masuk dengan email dan password untuk membeli.</p>
+
+    <form id="form-login">
+      <label for="email">Email</label>
+      <input type="email" id="email" autocomplete="email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" minlength="6" autocomplete="current-password" required>
+
+      <button type="submit" id="tombol-login">Masuk</button>
+      <p id="pesan-login" class="pesan-form"></p>
+    </form>
+
+    <p class="ganti-mode">
+      <span id="teks-ganti">Belum punya akun?</span>
+      <button type="button" id="tombol-ganti" class="tombol-teks">Daftar</button>
+    </p>
+  </dialog>
+
+  <!-- Library Supabase, lalu file JavaScript kita -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+  <script src="script.js"></script>
+</body>
+</html>
